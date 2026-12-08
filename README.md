@@ -32,7 +32,8 @@ framework.
   Delphi 13.
 - **Gorilla3D framework 1.5.5 or newer**, installed in the IDE and available on
   the library path (e.g. package `Gorilla3D_Delphi_13_0_0_Florence` for
-  Delphi 13).
+  Delphi 13). Older versions work with a small manual change, see
+  [below](#using-a-gorilla3d-version-older-than-155).
 - **Skia4Delphi** (part of RAD Studio since 12) – used to render the SVG
   stencils in the editor.
 - Platforms: **Win64** (default configuration: `Release`) and **Linux64**.
@@ -41,6 +42,34 @@ framework.
   `shaderc_shared.dll` (shader compiler), `sk4d.dll` (Skia).
 
 > **Note:** The user interface of the application is in German.
+
+### Using a Gorilla3D version older than 1.5.5
+
+Dynamic (relative) path resolution for `TGorillaAssetsManager` packages was
+only introduced in Gorilla3D **1.5.5**. With an older version, the relative
+`package.zip` reference cannot be resolved and the embedded model resources
+fail to load.
+
+Workaround: open `Unit1.fmx` in a text editor, find the section
+
+```
+object GorillaAssetsManager1: TGorillaAssetsManager
+```
+
+and inside it change the package entry
+
+```
+Filename = 'package.zip'
+```
+
+to the **absolute path** of `package.zip` in your local checkout, e.g.
+
+```
+Filename = 'C:\Projects\SketchQuarium\package.zip'
+```
+
+Save the file and rebuild the project. (Edit the file while it is closed in the
+IDE, or reload the form afterwards.)
 
 ---
 
